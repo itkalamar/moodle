@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    hostname: moodle
+    restart: unless-stopped
+    volumes:
+      - ./public:/var/www/html
+      - ./moodledata:/var/www/moodledata
+    
+  db:
+    image: mysql:8.0
+    volumes:
+      - ./db_data:/var/lib/mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: moodle
+      MYSQL_USER: user
+      MYSQL_PASSWORD: user
+
+    ports:
+      - 3307:3306
+
+  nginx:
+    image: nginx:stable-alpine
+    volumes:
+      - ./nginx:/etc/nginx/conf.d
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.moodle.rule=Host(`<URL>`,)
+      - traefik.http.routers.moodle.tls=true
+      - traefik.http.routers.moodle.tls.certresolver=le
+    networks:
+      - default
+      - traefik-proxy
+    depends_on:
+      - app
+    restart: always
+
+volumes:
+  db:
+
+networks:
+  traefik-proxy:
+    external: true
