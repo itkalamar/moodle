@@ -60,3 +60,8 @@ phpcs.xml
 jsconfig.json
 UPGRADING-CURRENT.md
 .phpunit.cache
+docker-compose.yml
+db_data
+moodledata
+config.php
+public/config.php

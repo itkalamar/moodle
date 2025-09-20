@@ -14,13 +14,20 @@ RUN chmod 777 /var/www/moodledata
 
 
 # Install PHP extensions and other dependencies
-RUN apt-get update && apt-get install -y libpng-dev nano libzip-dev libc-client-dev libkrb5-dev libicu-dev libxml2-dev
+RUN apt-get update && apt-get install -y libpng-dev nano libzip-dev libkrb5-dev libicu-dev libxml2-dev
+#RUN apt install -y libc-client-dev
 
-RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl
-RUN docker-php-ext-install pdo pdo_mysql gd mysqli exif zip calendar imap
+#RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl
+#RUN docker-php-ext-install pdo pdo_mysql gd mysqli exif zip calendar imap
 
+RUN docker-php-ext-install  pdo_mysql
+RUN docker-php-ext-install  mysqli
 RUN docker-php-ext-install  intl
 RUN docker-php-ext-install  soap
+
+RUN docker-php-ext-install  gd
+RUN docker-php-ext-install  zip
+RUN docker-php-ext-install  exif
 
 # Expose the port Apache listens on
 EXPOSE 80
